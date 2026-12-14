@@ -1,6 +1,6 @@
-﻿# Multi-Modal Path Planning on Constraint Manifolds for Robotic Manipulation
+# Multi-Modal Path Planning on Constraint Manifolds for Robotic Manipulation
 
-Master's thesis project on constraint-manifold motion planning for robotic manipulation under payload and torque limitations.
+Master's thesis project (FAU Erlangen-Nürnberg, graded 1.0) on constraint-manifold motion planning for robotic manipulation under payload and torque limitations, validated on a physical 7-DoF **Franka Panda**.
 
 The planner combines supported sliding and free-space transport to generate **slide-lift-slide** trajectories. Environmental support is treated as an additional manipulation mode, allowing the robot to move payloads through configurations that may not be feasible during unsupported carrying.
 
@@ -8,7 +8,7 @@ The planner combines supported sliding and free-space transport to generate **sl
 
 [![4.1 kg payload experiment](assets/readme/demo_4p1.gif)](hardware_results/4.1kg/overlay_video.mp4)
 
-**Click the animation above to open the full 4.1 kg hardware demonstration video.**
+**Click the animation above to open the full 4.1 kg hardware demonstration video on the Franka Panda.** The Panda's rated payload is 3 kg.
 
 Additional experiment videos:
 
@@ -33,45 +33,9 @@ The repository contains the planner implementation, constraint handling, OMPL-ba
 
 The planner formulates supported motion and free-space transport as distinct constraint modes. Lift-off and set-down configurations are sampled from intersections between these modes, after which constrained motion planning is performed for each segment.
 
-```mermaid
-flowchart TD
-    A["Start & Goal Placements"] --> B["Scene + Payload Model"]
-
-    B --> C["Constraint Modes"]
-
-    C --> D["Supported Mode A<br/>surface + contact feasibility"]
-    C --> E["Free-Flight Mode<br/>torque + collision feasibility"]
-    C --> F["Supported Mode B<br/>surface + contact feasibility"]
-
-    D --> G["Sample Lift-Off Configurations<br/>Supported A ∩ Free Flight"]
-    E --> G
-
-    E --> H["Sample Set-Down Configurations<br/>Free Flight ∩ Supported B"]
-    F --> H
-
-    G --> I["Rank Candidate<br/>Transition Pairs"]
-    H --> I
-
-    I --> J["Plan Slide A<br/>Constrained OMPL"]
-
-    J --> K{"Foliation Enabled?"}
-
-    K -- "No" --> L["Plan Free Flight<br/>Constrained OMPL"]
-
-    K -- "Yes" --> M["Search Transfer-Manifold Leaves<br/>Coarse Search + Local Refinement"]
-    M --> N["Select Leaf<br/>Torque Utilisation + Path Length"]
-    N --> L
-
-    L --> O["Plan Slide B<br/>Constrained OMPL"]
-
-    O --> P["Evaluate Feasible<br/>Slide–Lift–Slide Candidates"]
-
-    P --> Q["Select Best Trajectory"]
-
-    Q --> R["Resample + Export"]
-
-    R --> S["Hardware Execution<br/>and Experimental Evaluation"]
-```
+<p align="center">
+  <img src="assets/readme/planning_pipeline.png" alt="Planning pipeline: supported slide, free-flight transport, supported slide" width="520">
+</p>
 
 The three motion segments of the resulting trajectory are:
 
@@ -81,8 +45,8 @@ The optional foliation stage searches a family of free-carry manifolds rather th
 
 ## Key Results
 
-- **Real-robot validation:** complete slide-lift-slide trajectories were executed with **2.1 kg** and **4.1 kg** payloads.
-- **Foliation refinement:** planning success increased from **38% to 87%** for 2.1 kg, **27% to 83%** for 3.1 kg, and **37% to 92%** for 4.1 kg.
+- **Real-robot validation:** complete slide-lift-slide trajectories were executed on a physical **Franka Panda** with **2.1 kg** and **4.1 kg** payloads (the arm's rated payload is 3 kg).
+- **Foliation refinement:** free-carry planning success increased from **38% to 87%** for 2.1 kg, **27% to 83%** for 3.1 kg, and **37% to 92%** for 4.1 kg.
 - **Constrained-space comparison:** both OMPL Projected and Atlas spaces solved all evaluated queries; Atlas reduced mean planning time from approximately **455 s to 14 s** in the tested setup.
 - **Torque-aware multimodality:** for heavy payloads, the planner can exploit surface support before lift-off and return to supported motion after transfer when unsupported carrying is infeasible.
 
@@ -109,7 +73,7 @@ The optional foliation stage searches a family of free-carry manifolds rather th
 
 ## Hardware Results
 
-Hardware experiment data for the **2.1 kg** and **4.1 kg** payload cases are included in `hardware_results/`.
+Hardware experiment data for the **2.1 kg** and **4.1 kg** payload cases, recorded on the physical Franka Panda, are included in `hardware_results/`.
 
 Each directory contains measured trajectory data, trajectory plots, visualisations and experiment videos.
 
@@ -243,7 +207,9 @@ hardware_results/4.1kg/
 
 **Multi-Modal Path Planning on Constraint Manifolds for Robotic Manipulation**
 
-Master's thesis project investigating multi-modal constrained motion planning and the use of environmental support for robotic payload transport.
+Master's thesis, Friedrich-Alexander-Universität Erlangen-Nürnberg (FAU), 2026. Grade: 1.0.
+
+The thesis investigates multi-modal constrained motion planning and the use of environmental support for robotic payload transport, validated on a physical 7-DoF Franka Panda.
 
 ## Third-Party Assets
 
